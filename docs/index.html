@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Makine bakım</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d2b3a'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E00%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --zemin:light-dark(#dfe5ea,#141c24);--kagit:light-dark(#fafcfd,#1e2832);--yazi:light-dark(#1d2b3a,#e6ecf1);--soluk:light-dark(#51616f,#a3b1bd);
+ --cizgi:light-dark(#c6d0d8,#364452);--tekerlek:light-dark(#1d2b3a,#0a0f14);--tekerlek-yazi:#f7f9fa;
+ --gecikti:light-dark(#b3261e,#ff8f85);--yakin:light-dark(#8f5200,#f5b84b);--iyi:light-dark(#22703f,#77cc93);--bilinmiyor:light-dark(#5b6a77,#9fadb9)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1}
+.kap{max-width:1180px;margin:auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:22px}
+h1{font:800 34px/1 "Sofia Sans Condensed",sans-serif}
+header p{margin:0;color:var(--soluk);font-size:15px}
+.duzen{display:grid;gap:28px}
+h2{font:800 23px/1.1 "Sofia Sans Condensed",sans-serif;margin-bottom:10px}
+.d-gecikti{--d:var(--gecikti)}.d-yakin{--d:var(--yakin)}.d-iyi{--d:var(--iyi)}.d-bilinmiyor{--d:var(--bilinmiyor)}
+
+/* sıradaki işler */
+#isListe ul{list-style:none;margin:0;padding:0}
+#isListe>ul>li{padding:12px 0;border-top:2px solid var(--yazi)}
+#isListe h3{font-size:17px;font-weight:700;margin-bottom:4px}
+#isListe li li{display:flex;gap:4px 14px;justify-content:space-between;flex-wrap:wrap;padding:2px 0}
+.kalan{color:var(--d);font-weight:600}
+.bos{margin:0;padding:14px 0;border-top:2px solid var(--yazi)}
+#bilinmeyen{margin:14px 0 0;color:var(--soluk);font-size:16px}
+
+/* makineler */
+details{background:var(--kagit);border-left:10px solid var(--renk);margin-bottom:8px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--yazi);outline-offset:-3px}
+summary h3{font-size:19px;font-weight:700}
+summary h3 small{font-weight:400;font-size:15px;color:var(--soluk)}
+.ozet{grid-column:1;color:var(--d);font-weight:600;font-size:16px}
+.sayac{grid-column:2;grid-row:1/3;text-align:right;color:var(--soluk);font-size:13px;line-height:1.3}
+.tekerlek{display:inline-flex;gap:1px;padding:3px;background:var(--tekerlek);border-radius:3px;margin-bottom:2px}
+.tekerlek i{font:600 22px/28px "Sofia Sans Condensed",sans-serif;width:17px;text-align:center;color:var(--tekerlek-yazi);background:linear-gradient(#0006,#fff2 45%,#0006)}
+.tekerlek i.sifir{color:#8494a2}
+.ic{padding:2px 14px 16px;border-top:1px solid var(--cizgi)}
+.ic p{margin:10px 0 0;color:var(--soluk);font-size:15px}
+.is{padding:11px 0;border-bottom:1px solid var(--cizgi)}
+.is-ust{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between}
+.is b{font-weight:600}
+.cubuk{height:7px;margin:6px 0 5px;background:var(--cizgi);position:relative}
+.cubuk span{position:absolute;inset:0 auto 0 0;background:var(--d)}
+.is small{display:block;color:var(--soluk);font-size:14.5px;line-height:1.4}
+.ic h4{font:800 19px/1.1 "Sofia Sans Condensed",sans-serif;margin:20px 0 6px}
+.gecmis{margin:0;padding:0;list-style:none;font-size:16px}
+.gecmis li{padding:5px 0}
+.gecmis b{font-weight:600}
+footer{margin-top:28px;color:var(--soluk);font-size:15px;max-width:68ch}
+#hata{background:var(--kagit);border-left:10px solid var(--gecikti);padding:14px}
+@media(min-width:900px){
+ .duzen{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+ #isler{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto}
+ h1{font-size:42px}
+}
+@media(max-width:420px){.tekerlek i{width:14px;font-size:19px;line-height:25px}}
+</style>
+</head>
+<body>
+<div class="kap">
+<header><h1>Makine bakım</h1><p id="guncel">Yükleniyor…</p></header>
+<div class="duzen">
+<section id="isler" aria-labelledby="h-is"><h2 id="h-is">Sıradaki işler</h2><div id="isListe"></div></section>
+<section aria-labelledby="h-mak"><h2 id="h-mak">Makineler</h2><div id="makineler"></div></section>
+</div>
+<footer>Saatler ve bakımlar Telegram botundan girilir, bu sayfa birkaç dakika içinde yenilenir. Aralıkların dayanağı her işin altında yazar; “geçici tahmin” olanları makinenin kılavuzuyla doğrulayın.</footer>
+</div>
+<script>
+const RENK={krone:'#4c8c2b',jcb:'#f2b100',jd6215:'#2f7a35',jd6115:'#2f7a35',tm175:'#2360a5',kubota:'#e2571e',f8066:'#a8442a',f7056a:'#a8442a',f7056b:'#a8442a',f7056c:'#a8442a',f54c:'#a8442a',steyr:'#c1272d',transit:'#7b8b99',kamyon:'#33689c'};
+const GUVEN={uretici:'üretici belgesi ya da teknik rapor',benzer:'benzer model ya da genel rehber',gecici:'geçici tahmin'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sayi=x=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:1});
+const gun=t=>new Date(t+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const $=id=>document.getElementById(id);
+
+function tekerlek(v){
+  const s=String(Math.floor(v)).padStart(6,'0');let bas=true;
+  return `<span class="tekerlek" aria-hidden="true">${[...s].map((c,i)=>{if(c!=='0'||i===s.length-1)bas=false;return `<i${bas?' class="sifir"':''}>${c}</i>`}).join('')}</span>`;
+}
+function doluluk(i){
+  const a=[];
+  if(i.s&&i.kalan_s!=null)a.push(1-i.kalan_s/i.s);
+  if(i.ay&&i.kalan_gun!=null)a.push(1-i.kalan_gun/(i.ay*30.44));
+  return a.length?Math.min(1,Math.max(.01,...a)):null;
+}
+const aralik=(i,b)=>[i.s&&`${sayi(i.s)} ${b}`,i.ay&&`${i.ay} ay`].filter(Boolean).join(' / ');
+function ozet(m){
+  const s=m.say,p=[];
+  if(s.gecikti)p.push(`${s.gecikti} iş gecikti`);
+  if(s.yakin)p.push(`${s.yakin} iş yaklaşıyor`);
+  if(!p.length)p.push(s.bilinmiyor?`${s.bilinmiyor} işin son tarihi bilinmiyor`:'Bütün bakımları zamanında');
+  return p.join(', ');
+}
+function isSatiri(i,m){
+  const d=doluluk(i);
+  return `<div class="is d-${i.durum}"><div class="is-ust"><b>${esc(i.ad)}</b><span class="kalan">${esc(i.metin)}</span></div>
+  ${d==null?'':`<div class="cubuk" aria-hidden="true"><span style="width:${(d*100).toFixed(0)}%"></span></div>`}
+  <small>Her ${aralik(i,m.birim)} (${i.elle?'sizin girdiğiniz değer':GUVEN[i.guven]})${i.son_t?`. Son: ${gun(i.son_t)}${i.son_v!=null?`, ${sayi(i.son_v)} ${m.birim}`:''}`:''}</small>
+  ${i.malzeme.length?`<small>${esc(i.malzeme.join('; '))}</small>`:''}${i.aciklama?`<small>${esc(i.aciklama)}</small>`:''}</div>`;
+}
+function makine(m,acik){
+  const s=m.sayac;
+  return `<details id="m-${m.id}" class="d-${m.durum}" style="--renk:${RENK[m.id]||'#7b8b99'}"${acik?' open':''}><summary>
+  <h3>${esc(m.ad)} ${m.yil?`<small>${m.yil}</small>`:''}</h3><span class="ozet">${ozet(m)}</span>
+  <span class="sayac">${m.sayacsiz?'Sayaç bozuk':s?`${tekerlek(s.v)}<br><span>${sayi(s.v)} ${m.birim}</span>`:'Sayaç girilmedi'}</span></summary>
+  <div class="ic">${s?`<p>Son okuma ${gun(s.t)}${m.tahmin?`, bugün tahminen ${sayi(m.tahmin)} ${m.birim}`:''}.</p>`:''}
+  ${m.secenek?`<p>${esc(m.secenek.ad)}: ${esc(m.secenek.deger)}</p>`:''}${m.bilgi?`<p>${esc(m.bilgi)}</p>`:''}
+  ${m.isler.map(i=>isSatiri(i,m)).join('')}
+  <h4>Yapılan bakımlar</h4>${m.gecmis.length?`<ul class="gecmis">${m.gecmis.map(g=>`<li><b>${gun(g.t)}</b>${g.v!=null?`, ${sayi(g.v)} ${m.birim}`:''}: ${esc(g.isler.join(', '))}</li>`).join('')}</ul>`:'<p>Henüz kayıt yok. Telegram botunda 🔧 Bakım yapıldı düğmesiyle girin.</p>'}</div></details>`;
+}
+function ciz(v){
+  const acik=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id));
+  $('guncel').textContent='Son güncelleme '+new Date(v.guncel).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const var_=v.makineler.map(m=>({m,l:m.isler.filter(i=>!i.sessiz&&(i.durum==='gecikti'||i.durum==='yakin'))})).filter(x=>x.l.length);
+  var_.sort((a,b)=>(b.m.say.gecikti>0)-(a.m.say.gecikti>0));
+  const bil=v.makineler.reduce((t,m)=>t+m.say.bilinmiyor,0);
+  $('isListe').innerHTML=(var_.length?`<ul>${var_.map(x=>`<li><h3>${esc(x.m.ad)}</h3><ul>${x.l.map(i=>`<li class="d-${i.durum}"><span>${esc(i.ad)}</span><span class="kalan">${esc(i.metin)}</span></li>`).join('')}</ul></li>`).join('')}</ul>`:'<p class="bos">Zamanı gelen ya da yaklaşan bakım yok.</p>')
+    +(bil?`<p id="bilinmeyen">${bil} işin son bakım tarihi bilinmiyor. Bildiklerinizi botta 🔧 Bakım yapıldı düğmesiyle girdikçe burası dolacak.</p>`:'');
+  const sira={gecikti:0,yakin:1,bilinmiyor:2,iyi:3};
+  $('makineler').innerHTML=[...v.makineler].sort((a,b)=>sira[a.durum]-sira[b.durum]).map(m=>makine(m,acik.has('m-'+m.id))).join('');
+}
+// Veriyi doğrudan depodan oku (sayfa yayını beklenmez); olmazsa sayfayla gelen kopya
+async function yukle(){
+  const depo=location.hostname.endsWith('.github.io')&&`${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}`;
+  const adresler=depo?[[`https://api.github.com/repos/${depo}/contents/docs/veri/durum.json?ref=main`,{headers:{Accept:'application/vnd.github.raw+json'}}],[`https://raw.githubusercontent.com/${depo}/main/docs/veri/durum.json`,{}]]:[];
+  adresler.push(['veri/durum.json',{}]);
+  for(const [u,o] of adresler){
+    try{const r=await fetch(u,{...o,cache:'no-store'});if(r.ok){ciz(await r.json());return}}catch(e){console.warn(e)}
+  }
+  if(!document.querySelector('details'))$('guncel').textContent='',$('isListe').innerHTML='<p id="hata">Veriler yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p>';
+}
+yukle();
+let son=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>120000){son=Date.now();yukle()}});
+</script>
+</body>
+</html>
