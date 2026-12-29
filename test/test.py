@@ -31,6 +31,7 @@ def sahte(token, yontem, _sure=30, **p):
     return True
 
 
+gercek_cagir = telegram.cagir
 telegram.cagir = sahte
 
 
@@ -93,6 +94,32 @@ def test_cozumler():
     assert t("15 ağustos", b) == dt.date(2026, 8, 15) and t("10.2026", b) == dt.date(2026, 10, 1) and t("4 ay önce", b).month in (8, 9)
     assert t("31.02.2026", b) is None and t("5.1.2027", b) is None and t("merhaba", b) is None and t("15.10.25", b) == dt.date(2025, 10, 15)
     assert t("5.1", dt.date(2026, 12, 30)) == dt.date(2026, 1, 5) and t("30.12", dt.date(2027, 1, 5)) == dt.date(2026, 12, 30)
+
+
+def test_baglanti_kopmasi():
+    import requests
+    telegram.BEKLE, asil, n = 0, requests.post, []
+
+    class Cevap:
+        def json(self):
+            return {"ok": True, "result": 5}
+
+    def post(*a, **k):
+        n.append(1)
+        if len(n) < 3:
+            raise requests.ConnectionError("https://api.telegram.org/bot123:GIZLI/x")
+        return Cevap()
+    requests.post = post
+    try:
+        assert gercek_cagir("123:GIZLI", "sendMessage", chat_id=1) == 5 and len(n) == 3
+        requests.post = lambda *a, **k: (_ for _ in ()).throw(requests.ConnectionError("bot123:GIZLI"))
+        try:
+            gercek_cagir("123:GIZLI", "sendMessage")
+            raise AssertionError
+        except RuntimeError as e:
+            assert "GIZLI" not in str(e)
+    finally:
+        requests.post = asil
 
 
 def test_sahip():

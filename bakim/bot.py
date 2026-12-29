@@ -921,7 +921,11 @@ class Bot:
                     log.exception("Mesaj işlenemedi: %s", str(e).replace(self.token, "***"))
                     if self.chat_id:
                         try:
-                            self.soyle("⚠️ Bir hata oldu, bu işlem yapılamadı. Biraz sonra yeniden deneyin.")
+                            self.kaydet("Hata sonrası kayıt")  # cevap gönderilemese de girilen kayıt kalsın
+                        except Exception:
+                            log.exception("Hata sonrası kayıt yapılamadı")
+                        try:
+                            self.soyle("⚠️ Bir hata oldu. Son girdiğiniz kaydedildi mi diye 📋 Durum'dan bakın; görünmüyorsa yeniden girin.")
                         except Exception:
                             pass
             try:

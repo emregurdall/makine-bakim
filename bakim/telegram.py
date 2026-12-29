@@ -2,17 +2,27 @@
 import datetime as dt
 import logging
 import re
+import time
 
 import requests
 
 log = logging.getLogger("telegram")
+BEKLE = 2
 API = "https://api.telegram.org/bot{}/{}"
 TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜI", "cgiosuaiucgiosui")
 AYLAR = ["ocak", "subat", "mart", "nisan", "mayis", "haziran", "temmuz", "agustos", "eylul", "ekim", "kasim", "aralik"]
 
 
 def cagir(token, yontem, _sure=30, **params):
-    r = requests.post(API.format(token, yontem), json=params, timeout=_sure)
+    for n in range(4):
+        try:
+            r = requests.post(API.format(token, yontem), json=params, timeout=_sure)
+            break
+        except (requests.ConnectionError, requests.Timeout) as e:  # kısa kopmalar: bekleyip yeniden dene
+            if n == 3:
+                raise RuntimeError(f"Telegram {yontem}: bağlantı kurulamadı ({type(e).__name__})") from None
+            log.warning("Telegram %s: %s, yeniden deneniyor", yontem, type(e).__name__)
+            time.sleep(BEKLE * (n + 1))
     d = r.json()
     if not d.get("ok"):
         raise RuntimeError(f"Telegram {yontem}: {d.get('description')}")
