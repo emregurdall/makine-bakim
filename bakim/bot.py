@@ -900,6 +900,7 @@ class Bot:
             telegram.cagir(self.token, "setMyCommands", commands=[{"command": k, "description": a} for k, a in KOMUTLAR])
         except Exception as e:
             log.warning("Komutlar ayarlanamadı: %s", e)
+        log.info("Bot dinliyor; sahibi %s", "kayıtlı" if self.chat_id else "henüz yok, /start bekleniyor")
         gun_sonu = self.simdi().replace(hour=BITIS_SAAT, minute=0, second=0, microsecond=0).timestamp()
         bitis = max(min(time.time() + sure, gun_sonu), time.time() + 60)  # 20:00'den sonra başladıysa bekleyenleri işleyip çık
         yenile, offset, son_cek = False, 0, time.time()
@@ -910,6 +911,8 @@ class Bot:
                 log.warning("getUpdates: %s", str(e).replace(self.token, "***"))
                 time.sleep(5)
                 ups = []
+            if ups:
+                log.info("%d mesaj/düğme geldi", len(ups))
             for up in ups:
                 offset = up["update_id"] + 1
                 try:
