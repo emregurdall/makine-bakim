@@ -545,8 +545,8 @@ class Bot:
             self.sahip_yaz(cid)
             b = self.bugun()
             self.durum.update(aylik=b.strftime("%Y-%m"), hatirlat=b.strftime("%Y-%m"), gun=b.isoformat())
-            self.karsila()
-            return self.kaydet("Bot bağlandı")
+            self.kaydet_bildir("Bot bağlandı")  # önce kaydet: karşılama mesajında sorun çıksa da sahip kayıtlı kalsın
+            return self.karsila()
         if cid != self.chat_id:
             return
         self.yazi(metin)
